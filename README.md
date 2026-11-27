@@ -1,25 +1,8 @@
-# Roblox Multi-Instance — Windows Process and Desktop Integration
+# Roblox Multi-Instance
 
-**C# · .NET 8 · WPF · Win32 · DPAPI**
+A Windows app for launching and arranging multiple Roblox sessions. It includes account selection and live window previews. Stored account data uses Windows encryption, but session cookies still need to be treated like passwords.
 
-A Windows desktop utility for managing Roblox client sessions. Its technical focus is native process coordination, credential storage, application lifecycle, and embedding live window previews into an MVVM interface.
-
-## Engineering focus
-
-- **Native resource lifetime:** A managed wrapper owns the named mutex used for launch coordination and releases it through explicit disposal.
-- **Credential and session handling:** Windows DPAPI protects locally stored account data for the current user; launch workflows use authentication tickets.
-- **Window integration:** Win32 process/window tracking, DWM thumbnails, and layout controls connect native desktop resources to WPF view models.
-
-## Evidence and scope
-
-Windows-specific. DPAPI does not protect an account from malware running as the same user, and session cookies remain sensitive credentials. Client behavior can change upstream. Native UI and process behavior require Windows validation; they were not executed in this Linux audit.
-
-## Source guide
-
-- [WPF application and native adapters](src/RobloxMultiInstance)
-- [Test projects](tests)
-
-## Capabilities
+## Features
 
 - **Multi-instance**: holds the `ROBLOX_singletonEvent` named mutex so additional Roblox processes can launch.
 - **Per-account auth**: stores `.ROBLOSECURITY` cookies and fetches a fresh authentication ticket for each launch (no cookie injection into a running client).
